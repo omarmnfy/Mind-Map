@@ -1,0 +1,44 @@
+/* Custom styles to override React Flow edge animations and ensure solid lines */
+
+.react-flow__edge.animated path {
+  stroke-dasharray: none !important;
+  animation: none !important;
+}
+
+.react-flow__edge path {
+  stroke-dasharray: none !important;
+  animation: none !important;
+}
+
+/* Make sure all edges are solid */
+.react-flow__edge {
+  stroke-dasharray: none !important;
+}
+
+.react-flow__edge-path {
+  stroke-dasharray: none !important;
+  animation: none !important;
+}
+
+/* Professional edge styling based on level */
+.react-flow__edge[data-level="1"] path {
+  stroke-width: 3px !important;
+  stroke: #4f46e5 !important;
+}
+
+.react-flow__edge[data-level="2"] path {
+  stroke-width: 2px !important;
+  stroke: #6b7280 !important;
+}
+
+/* Edge hover effects */
+.react-flow__edge:hover path {
+  stroke-width: 4px !important;
+  stroke: #3b82f6 !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Better edge interaction areas */
+.react-flow__edge-interaction {
+  stroke-width: 20px !important;
+}

@@ -1,0 +1,179 @@
+.mind-map-node {
+  position: relative;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 2px solid #d1d5db;
+  min-width: 140px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #ffffff;
+}
+
+/* Level-based sizing and styling */
+.mind-map-node[data-level="0"] {
+  min-width: 180px;
+  min-height: 60px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border-width: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mind-map-node[data-level="1"] {
+  min-width: 160px;
+  min-height: 50px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  border-width: 2px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.mind-map-node[data-level="2"] {
+  min-width: 120px;
+  min-height: 40px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  border-width: 1px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.mind-map-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  border-color: #6b7280;
+}
+
+.mind-map-node.selected {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.node-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+}
+
+.node-label {
+  color: #374151;
+  font-weight: 500;
+  font-size: 14px;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.node-input {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+  outline: none;
+  color: #374151;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.node-input:focus {
+  border-color: #6b7280;
+  box-shadow: 0 0 0 2px rgba(107, 114, 128, 0.1);
+}
+
+.node-actions {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: flex;
+  gap: 4px;
+  z-index: 10;
+}
+
+.action-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+}
+
+.edit-btn {
+  color: #6b7280;
+}
+
+.add-btn {
+  color: #059669;
+}
+
+.delete-btn {
+  color: #dc2626;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.edit-btn:hover {
+  background: #f9fafb;
+  border-color: #6b7280;
+}
+
+.add-btn:hover {
+  background: #ecfdf5;
+  border-color: #059669;
+}
+
+.delete-btn:hover {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+.handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: #6b7280 !important;
+  border: 2px solid white !important;
+  border-radius: 50% !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.mind-map-node:hover .handle,
+.mind-map-node.selected .handle {
+  opacity: 1 !important;
+}
+
+.handle:hover {
+  background: #374151 !important;
+  transform: scale(1.1) !important;
+}
+
+/* React Flow override styles */
+.react-flow__node-mindMapNode {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
